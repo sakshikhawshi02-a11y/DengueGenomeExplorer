@@ -1032,10 +1032,7 @@ elif page == "Results Table":
                 selected_metric: axis_label
             }
         )
-
         comparison_fig.update_traces(textposition="outside")
-
-            comparison_fig.update_traces(textposition="outside")
 
         else:
 
