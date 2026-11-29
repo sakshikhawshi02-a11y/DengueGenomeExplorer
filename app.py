@@ -1034,19 +1034,6 @@ elif page == "Results Table":
         )
         comparison_fig.update_traces(textposition="outside")
 
-        else:
-
-            comparison_fig = px.line(
-                filtered_df,
-                x="Region",
-                y=selected_metric,
-                markers=True,
-                labels={
-                    "Region": "Candidate Region",
-                    selected_metric: axis_label
-                }
-            )
-
         comparison_fig.update_layout(
             template="plotly_dark",
             paper_bgcolor="#0b1120",
