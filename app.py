@@ -1061,9 +1061,6 @@ elif page == "Results Table":
             use_container_width=True
         )
 
-    else:
-        st.warning("No candidate regions match your current search/filter.")
-
     # Summary
     st.markdown("---")
     st.markdown("## 📌 Comparison Summary")
