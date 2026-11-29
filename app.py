@@ -1007,35 +1007,33 @@ elif page == "Results Table":
             ]
         )
 
-    with chart_col2:
-        chart_style = st.selectbox(
-            "Chart style",
-            ["Bar Chart", "Line Chart"]
-        )
-
     metric_mapping = {
-        "Candidate Region Length": ("Length", "Length (bp)"),
-        "Dengue–Zika Alignment Length": ("Zika_Length", "Alignment Length (bp)"),
-        "Dengue–Human Alignment Length": ("Human_Length", "Alignment Length (bp)"),
-        "Dengue–Zika Identity": ("Zika_Identity", "Identity (%)"),
-        "Dengue–Human Identity": ("Human_Identity", "Identity (%)"),
-        "GC Content": ("GC%", "GC Content (%)")
+        "Candidate Region Length": ("Length_bp", "Length (bp)"),
+        "Dengue–Zika Alignment Length": ("Zika_longest_alignment_bp", "Alignment Length (bp)"),
+        "Dengue–Human Alignment Length": ("Human_longest_alignment_bp", "Alignment Length (bp)"),
+        "Dengue–Zika Identity": ("Zika_identity_percent", "Identity (%)"),
+        "Dengue–Human Identity": ("Human_identity_percent", "Identity (%)"),
+        "GC Content": ("GC_percent", "GC Content (%)")
     }
 
     selected_metric, axis_label = metric_mapping[chart_type]
 
     if not filtered_df.empty:
 
-        if chart_style == "Bar Chart":
+        comparison_fig = px.bar(
+            filtered_df,
+            x="Region",
+            y=selected_metric,
+            color="Region",
+            text=selected_metric,
+            title=f"{chart_type} Comparison",
+            labels={
+                "Region": "Candidate Region",
+                selected_metric: axis_label
+            }
+        )
 
-            comparison_fig = px.bar(
-    filtered_df,
-    x="Region",
-    y="Length_bp",
-    color="Region",
-    text="Length_bp",
-    title="Candidate Region Length Comparison"
-)
+        comparison_fig.update_traces(textposition="outside")
 
             comparison_fig.update_traces(textposition="outside")
 
