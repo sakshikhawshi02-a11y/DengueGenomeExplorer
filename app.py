@@ -17,8 +17,8 @@ st.markdown("""
 /* Alert boxes: info, success, warning, error */
 div[data-testid="stAlert"],
 div[data-testid="stAlert"] * {
-    color: black !important;
-    -webkit-text-fill-color: black !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
 }
 
 /* Colored backgrounds and highlighted containers */
@@ -27,7 +27,7 @@ div[data-testid="stNotification"],
 div[data-testid="stMarkdownContainer"] div[style*="background"],
 div[style*="background-color"],
 div[style*="background:"] {
-    color: black !important;
+    color: white !important;
 }
 
 /* All text inside colored/highlighted blocks */
@@ -35,8 +35,8 @@ div[style*="background-color"] *,
 div[style*="background:"] *,
 div[data-testid="stNotification"] *,
 div[data-testid="stAlert"] * {
-    color: black !important;
-    -webkit-text-fill-color: black !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
 }
 
 /* Markdown text inside highlighted areas */
@@ -44,12 +44,13 @@ div[style*="background-color"] p,
 div[style*="background-color"] span,
 div[style*="background-color"] strong,
 div[style*="background-color"] li {
-    color: black !important;
-    -webkit-text-fill-color: black !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 # ==========================================
 # PROJECT DATA FILE PATHS
 # ==========================================
